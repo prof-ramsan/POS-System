@@ -44,10 +44,16 @@
                 Categories
             </a>
 
-            <a href="{{ route('products.index') }}"
-               class="d-block text-decoration-none p-2 mb-2">
-                Products
+            <a href="{{ route('customers.index') }}"
+            class="d-block text-decoration-none p-2 mb-2">
+                Customers
             </a>
+
+            <a href="{{ route('suppliers.index') }}"
+            class="d-block text-decoration-none p-2 mb-2">
+                Suppliers
+            </a>
+
         </aside>
 
         <main class="col-md-10 p-4">

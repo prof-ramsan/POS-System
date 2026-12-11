@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\SupplierController;
 
 Route::redirect('/', '/login');
 
@@ -49,6 +51,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/categories', [CategoryController::class, 'index'])
         ->name('categories.index');
 
+
     Route::get('/products', [ProductController::class, 'index'])
         ->name('products.index');
+
+    // Admin and Manager: manage customers and suppliers
+    Route::middleware('role:Admin,Manager')->group(function () {
+        Route::resource('customers', CustomerController::class)
+            ->except(['index', 'show']);
+
+        Route::resource('suppliers', SupplierController::class)
+            ->except(['index', 'show']);
+    });
+
+    // All authenticated users: view customer and supplier lists
+    Route::get('/customers', [CustomerController::class, 'index'])
+        ->name('customers.index');
+
+    Route::get('/suppliers', [SupplierController::class, 'index'])
+        ->name('suppliers.index');
 });
