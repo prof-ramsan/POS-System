@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 
 Route::redirect('/', '/login');
 
@@ -16,6 +18,7 @@ Route::middleware('guest')->group(function () {
 
 // Authenticated routes
 Route::middleware('auth')->group(function () {
+
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
@@ -28,10 +31,24 @@ Route::middleware('auth')->group(function () {
         return 'Admin access granted.';
     })->middleware('role:Admin')->name('admin.test');
 
-
+    // Management test route
     Route::get('/management/test', function () {
         return 'Management access granted.';
     })->middleware('role:Admin,Manager')->name('management.test');
 
+    // Admin and Manager: create, edit, update and delete
+    Route::middleware('role:Admin,Manager')->group(function () {
+        Route::resource('categories', CategoryController::class)
+            ->except(['index', 'show']);
 
+        Route::resource('products', ProductController::class)
+            ->except(['index', 'show']);
+    });
+
+    // All authenticated users: view lists
+    Route::get('/categories', [CategoryController::class, 'index'])
+        ->name('categories.index');
+
+    Route::get('/products', [ProductController::class, 'index'])
+        ->name('products.index');
 });
